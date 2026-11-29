@@ -5,9 +5,9 @@ import android.view.View
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
-import cn.campus.ledger.overview.BudgetSlot
+import cn.campus.ledger.overview.BudgetPage
 import cn.campus.ledger.overview.DetailsPage
-import cn.campus.ledger.overview.MonthlyPage
+import cn.campus.ledger.overview.MonthAware
 import cn.campus.ledger.overview.StatsPage
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -39,7 +39,7 @@ class MainActivity : FragmentActivity() {
         month = month.plusMonths(step.toLong())
         refreshHeader()
         val page = supportFragmentManager.findFragmentById(R.id.content)
-        (page as? MonthlyPage)?.reload()
+        (page as? MonthAware)?.onMonthChanged()
     }
 
     private fun openTab(destination: Int) {
@@ -52,7 +52,7 @@ class MainActivity : FragmentActivity() {
     private fun showPage() {
         val page: Fragment = when (tab) {
             1 -> StatsPage()
-            2 -> BudgetSlot()
+            2 -> BudgetPage()
             else -> DetailsPage()
         }
         supportFragmentManager.beginTransaction().replace(R.id.content, page).commit()

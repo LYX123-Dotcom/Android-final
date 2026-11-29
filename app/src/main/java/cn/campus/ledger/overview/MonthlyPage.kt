@@ -7,7 +7,11 @@ import cn.campus.ledger.MainActivity
 import cn.campus.ledger.data.LedgerDb
 import java.time.YearMonth
 
-abstract class MonthlyPage : Fragment() {
+interface MonthAware {
+    fun onMonthChanged()
+}
+
+abstract class MonthlyPage : Fragment(), MonthAware {
 
     private var requestNumber = 0
 
@@ -16,6 +20,10 @@ abstract class MonthlyPage : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        reload()
+    }
+
+    override fun onMonthChanged() {
         reload()
     }
 
