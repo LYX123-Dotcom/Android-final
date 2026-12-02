@@ -3,6 +3,8 @@ package cn.campus.ledger.entry
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.DatePickerDialog
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -19,6 +21,8 @@ import cn.campus.ledger.data.LedgerDao
 import cn.campus.ledger.data.LedgerDb
 import cn.campus.ledger.data.Money
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class EntryActivity : Activity() {
 
@@ -105,7 +109,7 @@ class EntryActivity : Activity() {
         setCategories(selected)
         amount.setText(value)
         note.setText(memo)
-        dateButton.text = day.toString()
+        dateButton.text = day.format(DAY_LABEL)
         deleteButton.visibility = if (bill.id == 0L) View.GONE else View.VISIBLE
         findViewById<View>(R.id.form).visibility = View.VISIBLE
         ready = true
@@ -123,12 +127,19 @@ class EntryActivity : Activity() {
             this,
             { _, year, month, dayOfMonth ->
                 day = LocalDate.of(year, month + 1, dayOfMonth)
-                dateButton.text = day.toString()
+                dateButton.text = day.format(DAY_LABEL)
             },
             day.year,
             day.monthValue - 1,
             day.dayOfMonth
         ).show()
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(Locale.SIMPLIFIED_CHINESE)
+        Locale.setDefault(Locale.SIMPLIFIED_CHINESE)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
     }
 
     private fun saveBill() {
@@ -218,5 +229,7 @@ class EntryActivity : Activity() {
 
         private val EXPENSE = arrayOf("餐饮", "交通", "学习", "日用", "其他")
         private val INCOME = arrayOf("生活费", "兼职", "其他")
+        private val DAY_LABEL: DateTimeFormatter =
+            DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.CHINA)
     }
 }
