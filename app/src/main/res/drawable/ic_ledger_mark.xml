@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="38dp" android:height="38dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M20,5 L88,5 Q103,5 103,20 L103,88 Q103,103 88,103 L20,103 Q5,103 5,88 L5,20 Q5,5 20,5 Z" android:fillColor="@color/launcher_background" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.37" android:scaleY="1.37">
+
+    <path android:fillColor="#F9F6E9" android:pathData="M30,31 Q30,25 36,25 L65,25 Q71,25 71,31 L71,71 Q71,76 66,76 L36,76 Q30,76 30,70 Z" />
+    <path android:fillColor="@color/launcher_paper_edge" android:pathData="M30,34 Q31,29 37,29 L38,29 L38,70 L66,70 L66,75 L36,75 Q30,75 30,70 Z" />
+    <path android:fillColor="@color/launcher_bookmark" android:pathData="M59,25 L67,25 L67,43 L63,40 L59,43 Z" />
+    <path android:strokeColor="@color/launcher_line" android:strokeWidth="2.8" android:strokeLineCap="round"
+        android:pathData="M44,41 L54,41 M44,49 L60,49 M44,57 L54,57" />
+    <path android:fillColor="#F2CA7B" android:pathData="M76,55 A12,12 0,1 1,76 79 A12,12 0,1 1,76 55 Z" />
+    <path android:strokeColor="#77531A" android:strokeWidth="1.7" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M73,63 L76,67 L79,63 M76,67 L76,73 M73.5,69 L78.5,69" />
+    </group>
+</vector>

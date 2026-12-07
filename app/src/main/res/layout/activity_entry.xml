@@ -1,22 +1,154 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/editor_scroll"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F5F6F1">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/form" android:orientation="vertical" android:padding="20dp"
-        android:focusable="true" android:focusableInTouchMode="true">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/heading" android:textSize="28sp" android:textColor="#1B392C" android:textStyle="bold"/>
-        <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/type" android:orientation="horizontal" android:checkedButton="@id/expense">
-            <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/expense" android:text="支出"/>
-            <RadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/income" android:text="收入"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editor_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fillViewport="true">
+    <LinearLayout
+        android:id="@+id/form"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusable="true"
+        android:focusableInTouchMode="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_ledger_mark" />
+            <TextView
+                android:id="@+id/heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ink"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/cancel"
+                style="@style/LedgerSecondaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="取消" />
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@id/expense"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/expense"
+                style="@style/LedgerSegment"
+                android:layout_marginEnd="5dp"
+                android:text="支出" />
+            <RadioButton
+                android:id="@+id/income"
+                style="@style/LedgerSegment"
+                android:layout_marginStart="5dp"
+                android:text="收入" />
         </RadioGroup>
-        <TextView style="@style/Label" android:text="金额（元）"/>
-        <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/amount" android:hint="0.00" android:inputType="numberDecimal" android:textSize="26sp" android:singleLine="true"/>
-        <TextView style="@style/Label" android:text="分类"/>
-        <Spinner android:layout_width="match_parent" android:layout_height="48dp" android:id="@+id/category" android:spinnerMode="dropdown"/>
-        <TextView style="@style/Label" android:text="记账日期"/>
-        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/day"/>
-        <TextView style="@style/Label" android:text="备注"/>
-        <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/note" android:hint="选填，例如食堂午餐" android:inputType="text" android:singleLine="true" />
-        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/save" android:layout_marginTop="12dp" android:text="保存账单" android:backgroundTint="#246552" android:textColor="#FFFFFF"/>
-        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/delete" android:text="删除账单" android:textColor="#914531" android:visibility="gone"/>
-        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/cancel" android:text="取消"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/paper_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                style="@style/Label"
+                android:labelFor="@id/amount"
+                android:text="金额（元）" />
+            <EditText
+                android:id="@+id/amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:background="@null"
+                android:fontFamily="sans-serif-medium"
+                android:hint="0.00"
+                android:inputType="numberDecimal"
+                android:minHeight="64dp"
+                android:singleLine="true"
+                android:textColor="@color/brand_dark"
+                android:textColorHint="@color/muted"
+                android:textSize="38sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/paper_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+            <TextView
+                style="@style/Label"
+                android:labelFor="@id/category"
+                android:text="分类" />
+            <Spinner
+                android:id="@+id/category"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                style="@style/Label"
+                android:labelFor="@id/day"
+                android:layout_marginTop="4dp"
+                android:text="日期" />
+            <Button
+                android:id="@+id/day"
+                style="@style/LedgerSecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical|start" />
+
+            <TextView
+                style="@style/Label"
+                android:labelFor="@id/note"
+                android:layout_marginTop="12dp"
+                android:text="备注" />
+            <EditText
+                android:id="@+id/note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/field_fill"
+                android:hint="选填，例如食堂午餐"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:singleLine="true"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/save"
+            style="@style/LedgerPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="保存账单" />
+        <Button
+            android:id="@+id/delete"
+            style="@style/LedgerSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="删除账单"
+            android:textColor="#9C3F31"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
