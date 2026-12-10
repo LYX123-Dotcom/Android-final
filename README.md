@@ -1,10 +1,10 @@
 # 校园账本 Android
 
-校园账本是一个用 Java、XML 和 Room 实现的本地记账应用，支持手动记录收支、查看月度统计和分月设置生活费预算。
+校园账本 v1.8 使用 Kotlin、XML 和 Room 实现，支持手动记录收支、查看月度统计和分月设置生活费预算。
 
 ## 运行项目
 
-1. 用 Android Studio 打开包含 `settings.gradle.kts` 的目录，等待 Gradle 同步。首次同步需要下载依赖。若提示缺少平台，在 SDK Manager 安装 API 37。工程使用 Gradle Wrapper，Gradle 守护进程使用 JDK 25，Java 源码级别为 17。
+1. 用 Android Studio 打开包含 `settings.gradle.kts` 的目录，等待 Gradle 同步。首次同步需要下载依赖。若提示缺少平台，在 SDK Manager 安装 API 37。工程使用 Gradle Wrapper 和 Android Gradle 插件内置的 Kotlin 支持。Gradle JDK 为 25，Kotlin/JVM 目标为 17，Room 使用 KSP 生成数据库实现。
 2. 选择 `app` 和 Android 11（API 30）及以上的模拟器或手机，点击 **Run**。Windows 命令行也可执行 `.\gradlew.bat :app:assembleDebug`。
 
 ## 三位成员的工作

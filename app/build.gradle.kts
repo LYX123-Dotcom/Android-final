@@ -1,4 +1,7 @@
-plugins { id("com.android.application") }
+plugins {
+    id("com.android.application")
+    id("com.google.devtools.ksp")
+}
 android {
     namespace = "cn.campus.ledger"
     compileSdk { version = release(37) }
@@ -6,8 +9,8 @@ android {
         applicationId = "cn.campus.ledger"
         minSdk = 30
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "1.8"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -17,6 +20,6 @@ android {
 dependencies {
     implementation("androidx.fragment:fragment:1.3.6")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("androidx.room:room-runtime:2.6.1")
-    annotationProcessor("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.room:room-runtime:2.8.5")
+    ksp("androidx.room:room-compiler:2.8.5")
 }
