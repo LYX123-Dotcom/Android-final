@@ -10,7 +10,7 @@
         android:id="@+id/date_group"
         android:text=""
         android:textSize="14sp"
-        android:textColor="#536B60"
+        android:textColor="@color/muted"
         android:paddingTop="10dp"
         android:paddingBottom="6dp"
         android:textStyle="bold" />
@@ -18,11 +18,19 @@
         android:id="@+id/edit_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="14dp"
+        android:padding="12dp"
+        android:minHeight="62dp"
         android:gravity="center_vertical"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground"
         android:background="@drawable/paper_card">
+        <ImageView
+            android:id="@+id/bill_icon"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="11dp"
+            android:importantForAccessibility="no"
+            android:padding="8dp" />
         <LinearLayout
             android:layout_width="0dp"
             android:layout_weight="1"
@@ -34,7 +42,7 @@
                 android:id="@+id/bill_category"
                 android:text=""
                 android:textSize="17sp"
-                android:textColor="#243A30"
+                android:textColor="@color/ink"
                 android:textStyle="bold" />
             <TextView
                 android:layout_width="wrap_content"
@@ -42,7 +50,7 @@
                 android:id="@+id/bill_note"
                 android:text=""
                 android:textSize="14sp"
-                android:textColor="#51675C"
+                android:textColor="@color/muted"
                 android:ellipsize="end"
                 android:maxLines="2" />
         </LinearLayout>
@@ -52,7 +60,7 @@
             android:id="@+id/bill_amount"
             android:text=""
             android:textSize="18sp"
-            android:textColor="#274E3C"
+            android:textColor="@color/ink"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
