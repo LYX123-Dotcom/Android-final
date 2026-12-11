@@ -2,6 +2,10 @@ package cn.campus.ledger.overview
 
 import cn.campus.ledger.data.Bill
 
+/**
+ * 月度汇总：一次遍历同时算出收入、支出和各自的分类排行。
+ * 排行按金额降序，金额相同按分类名排序，保证结果稳定。
+ */
 class MonthReport(val bills: List<Bill>) {
     val income: Long
     val expense: Long

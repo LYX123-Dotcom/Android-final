@@ -11,6 +11,7 @@ import cn.campus.ledger.entry.EntryActivity
 import java.time.LocalDate
 import java.time.YearMonth
 
+/** 明细页：把月度账单交给 BillListAdapter 显示，点行进入编辑。 */
 class DetailsPage : MonthlyPage() {
     private var adapter: BillListAdapter? = null
     private var list: RecyclerView? = null
@@ -32,6 +33,7 @@ class DetailsPage : MonthlyPage() {
         }
     }
 
+    /** 补记：当月默认今天，非当月默认该月 1 日，避免日期落在别的月份。 */
     private fun newEntry() {
         val month = selectedMonth()
         val today = LocalDate.now()

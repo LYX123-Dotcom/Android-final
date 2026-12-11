@@ -12,6 +12,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import cn.campus.ledger.budget.MonthlyBudget
 import java.util.concurrent.Executors
 
+/**
+ * Room 数据库单例：库名 campus-ledger.db，版本 4，含账单表和月度预算表。
+ * 所有读写统一走 run()，在单线程后台执行、主线程回调，避免阻塞界面。
+ */
 @Database(entities = [Bill::class, MonthlyBudget::class], version = 4, exportSchema = false)
 abstract class LedgerDb : RoomDatabase() {
     abstract fun dao(): LedgerDao
@@ -21,6 +25,7 @@ abstract class LedgerDb : RoomDatabase() {
         private val worker = Executors.newSingleThreadExecutor()
         private val main = Handler(Looper.getMainLooper())
 
+        /** 1/2/3 版统一升到 4：建预算表，并把组员分支旧表名 budgets 的数据迁进来。 */
         private fun addBudgetTable(fromVersion: Int) = object : Migration(fromVersion, 4) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""
@@ -48,6 +53,7 @@ abstract class LedgerDb : RoomDatabase() {
             return db.dao()
         }
 
+        /** 后台执行 job，结果 post 回主线程；异常走 onFailure，界面不至于卡死或崩掉。 */
         fun <T> run(job: () -> T, onSuccess: (T) -> Unit, onFailure: () -> Unit) {
             worker.execute {
                 try {

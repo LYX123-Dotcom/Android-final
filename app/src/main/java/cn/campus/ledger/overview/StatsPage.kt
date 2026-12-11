@@ -17,6 +17,10 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.util.Locale
 
+/**
+ * 统计页：顶部切换「支出 / 收入」，展示分类环形图、图例占比和每日走势折线图。
+ * 两种模式共用同一份 MonthReport，只取对应的总额与排行。
+ */
 class StatsPage : MonthlyPage() {
     private var report: MonthReport? = null
 
@@ -44,6 +48,7 @@ class StatsPage : MonthlyPage() {
         super.onDestroyView()
     }
 
+    /** 总额为 0 时只显示「本月暂无 X」空状态；否则渲染环形图、图例和折线图。 */
     private fun showStats(report: MonthReport) {
         val page = requireView()
         val income = (requireActivity() as MainActivity).showingIncomeStats
@@ -78,6 +83,7 @@ class StatsPage : MonthlyPage() {
         showTrend(page, report.bills, income, kind)
     }
 
+    /** 按日累加另一方向的账单，标出金额最高的一天；当前月只画到今天，历史月画整月。 */
     private fun showTrend(page: View, bills: List<Bill>, income: Boolean, kind: String) {
         val month = selectedMonth()
         val today = LocalDate.now()

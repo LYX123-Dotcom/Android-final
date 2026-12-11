@@ -11,6 +11,10 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/**
+ * 主界面：持有「当前月份」和「当前 Tab」，三个页面共用这两个状态。
+ * 切月只通知当前页刷新；旋转屏幕时月份、Tab、统计模式都从 Bundle 恢复。
+ */
 class MainActivity : FragmentActivity() {
     private lateinit var month: YearMonth
     private var tab = 0
@@ -39,8 +43,10 @@ class MainActivity : FragmentActivity() {
         if (supportFragmentManager.findFragmentById(R.id.content) == null) showPage()
     }
 
+    /** 供三个 Tab 读取共享的当前月份。 */
     fun selectedMonth(): YearMonth = month
 
+    /** 切月后按当前页类型分别刷新：明细/统计继承 MonthlyPage，预算页单独处理。 */
     private fun moveMonth(step: Long) {
         month = month.plusMonths(step)
         refreshHeader()
@@ -50,6 +56,7 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    /** 按 Tab 下标替换 content 容器里的 Fragment：0 明细、1 统计、2 预算。 */
     private fun showPage() {
         val page = when (tab) {
             1 -> StatsPage()

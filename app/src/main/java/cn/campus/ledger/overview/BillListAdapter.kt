@@ -14,6 +14,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/**
+ * 明细列表适配器：第 0 项是汇总头（收入/支出/结余 + 记一笔），其余是账单行。
+ * 同日只显示一次日期标题；收入绿色、支出深色，分类配不同小图标。
+ */
 internal class BillListAdapter(
     private val add: () -> Unit,
     private val edit: (Long) -> Unit
@@ -49,6 +53,7 @@ internal class BillListAdapter(
 
         val row = holder as Row
         val bill = current.bills[position - 1]
+        // 与上一行日期不同才是当日第一条，才显示日期标题。
         val firstOfDay = position == 1 || bill.day != current.bills[position - 2].day
         row.date.visibility = if (firstOfDay) View.VISIBLE else View.GONE
         if (firstOfDay) row.date.text = LocalDate.parse(bill.day).format(dayLabel)
@@ -65,6 +70,7 @@ internal class BillListAdapter(
         row.editable.setOnClickListener { edit(bill.id) }
     }
 
+    /** 收入统一用收入图标，支出按分类映射到餐饮/交通/学习/日用/其他。 */
     private fun categoryIcon(bill: Bill): Int {
         if (bill.income) return R.drawable.ic_income
         return when (bill.category) {

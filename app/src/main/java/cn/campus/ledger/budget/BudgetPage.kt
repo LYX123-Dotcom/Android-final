@@ -24,6 +24,10 @@ import java.time.YearMonth
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/**
+ * 预算页：按月读取额度与支出，算剩余、进度和日均可用额。
+ * requestNumber 用来丢弃切换月份时的过期查询结果，保证显示的是最后选择的月份。
+ */
 class BudgetPage : Fragment() {
     private lateinit var dao: LedgerDao
     private var limit: Long? = null
@@ -44,6 +48,7 @@ class BudgetPage : Fragment() {
 
     private fun selectedMonth(): YearMonth = (requireActivity() as MainActivity).selectedMonth()
 
+    /** 先显示「正在读取」，再后台查预算和支出，结果回来时校验请求是否仍然有效。 */
     fun reload() {
         val root = view ?: return
         val month = selectedMonth()
@@ -67,6 +72,7 @@ class BudgetPage : Fragment() {
         })
     }
 
+    /** 剩余 = 预算 − 支出；超支取绝对值显示。仅当前月算日均可用：max(0,剩余) / 含今天的剩余天数。 */
     private fun showBudget(root: View, month: YearMonth, amounts: Amounts) {
         val monthlyLimit = amounts.limit
         limit = monthlyLimit

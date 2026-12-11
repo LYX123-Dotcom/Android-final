@@ -19,6 +19,10 @@ import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.pow
 
+/**
+ * 每日走势折线图（自定义 View）：纵轴刻度按峰值自动取整，
+ * 依次画网格线、渐变面积、折线和金额点，点只在非零日期绘制。
+ */
 class DailyTrend(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Path()
@@ -38,6 +42,7 @@ class DailyTrend(context: Context, attrs: AttributeSet?) : View(context, attrs) 
         invalidate()
     }
 
+    /** 纵轴刻度：峰值分 3 档后向下取 10 的幂，再选 1/2/2.5/5/10 中够用的最小倍数。 */
     private fun axisStep(peak: Long): Long {
         val target = maxOf(1.0, peak.toDouble() / LEVELS)
         val base = 10.0.pow(floor(log10(target)))
@@ -123,6 +128,7 @@ class DailyTrend(context: Context, attrs: AttributeSet?) : View(context, attrs) 
         left + (right - left) * index / daily.lastIndex
     }
 
+    /** 金额到 Y 坐标：值越大越靠上，满量程对应顶端。 */
     private fun pointY(index: Int, top: Float, bottom: Float): Float =
         bottom - ((bottom - top) * daily[index] / (step.toDouble() * LEVELS)).toFloat()
 

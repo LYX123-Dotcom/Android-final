@@ -6,6 +6,10 @@ import androidx.fragment.app.Fragment
 import cn.campus.ledger.MainActivity
 import cn.campus.ledger.data.LedgerDb
 
+/**
+ * 月度页基类：明细页和统计页共用。
+ * 进入页面、切月、编辑返回时都会 reload；同一时刻只认最后一次请求的结果。
+ */
 abstract class MonthlyPage : Fragment() {
     private var requestNumber = 0
 
@@ -16,6 +20,7 @@ abstract class MonthlyPage : Fragment() {
         reload()
     }
 
+    /** 后台查 [月初, 下月初) 的账单交给子类渲染；请求号防止快切月份时旧数据覆盖新数据。 */
     fun reload() {
         val root = view ?: return
         val month = selectedMonth()

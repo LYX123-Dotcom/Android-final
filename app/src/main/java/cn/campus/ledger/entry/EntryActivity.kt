@@ -20,6 +20,10 @@ import cn.campus.ledger.data.LedgerDb
 import cn.campus.ledger.data.Money
 import java.time.LocalDate
 
+/**
+ * 记一笔 / 编辑账单共用的一张表单。
+ * 无 BILL_ID 为新增，有则为编辑；金额走 Money.parse 校验，保存和删除都在后台线程完成。
+ */
 class EntryActivity : Activity() {
     private var bill = Bill()
     private var day = LocalDate.now()
@@ -54,6 +58,7 @@ class EntryActivity : Activity() {
         delete.setOnClickListener { confirmDelete() }
         findViewById<View>(R.id.cancel).setOnClickListener { finish() }
 
+        // 三种入口：旋转后恢复草稿 / 新增（默认今天）/ 编辑（先读库再回填）。
         val savedDay = state?.getString("form_day")
         when {
             savedDay != null -> {
@@ -99,6 +104,7 @@ class EntryActivity : Activity() {
         ready = true
     }
 
+    /** 收支类型切换时重建下拉：收入用 incomes，支出用 expenses。 */
     private fun setCategories(selected: String) {
         val items = if (type.checkedRadioButtonId == R.id.income) incomes else expenses
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, items)
@@ -113,6 +119,7 @@ class EntryActivity : Activity() {
         }, day.year, day.monthValue - 1, day.dayOfMonth).show()
     }
 
+    /** 校验金额后用 copy 组装新对象；id 为 0 走新增，否则走更新。 */
     private fun save() {
         if (!ready || busy) return
         val cents = try {

@@ -9,6 +9,10 @@ import android.view.View
 import cn.campus.ledger.R
 import cn.campus.ledger.Ui
 
+/**
+ * 分类环形图（自定义 View）：每个扇区角度 = 分类金额 / 当前总额 × 360，
+ * 从 12 点方向（−90°）顺时针绘制，颜色由 categoryColor 按分类取。
+ */
 class CategoryRing(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -43,6 +47,7 @@ class CategoryRing(context: Context, attrs: AttributeSet?) : View(context, attrs
         }
     }
 
+    /** 分类到 chart_* 颜色的映射，图例圆点和扇区共用，保证颜色一致。 */
     internal companion object {
         fun categoryColor(context: Context, name: String): Int = context.getColor(
             when (name) {
